@@ -63,8 +63,7 @@ const validateDomain = async (connection, address) => {
   try {
     const pk = await nameService.getPublicKey(connection, address);
     return pk ? VALID_DOMAIN : INVALID_ADDRESS;
-  } catch (e) {
-    console.log(e);
+  } catch {
     return INVALID_ADDRESS;
   }
 };

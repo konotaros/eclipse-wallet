@@ -19,7 +19,7 @@ const createTransaction = async (
 ) => {
   const { simulate } = opts;
   let transaction = null;
-  if (token == SOL_ADDRESS) {
+  if (token === SOL_ADDRESS) {
     transaction = await transactionSol(connection, fromKeyPair, toPublicKey, amount);
   } else {
     transaction = await transactionSpl(connection, fromKeyPair, toPublicKey, token, amount, opts);
@@ -59,9 +59,7 @@ const transactionSpl = async (
   const transferAmount = token?.decimals ? applyDecimals(amount, token.decimals) : amount;
   const destTokenAccount = await getTokenAccount(connection, toPublicKey, tokenAddress);
   if (!destTokenAccount) {
-    console.log('creating token account');
     const ta = await getOrCreateTokenAccount(connection, fromKeyPair, tokenAddress, toPublicKey);
-    console.log(`Token account: ${ta}`);
   }
   const transaction = new Transaction().add(
     createTransferInstruction(
@@ -97,7 +95,7 @@ const sendTransaction = async (connection, transaction, keyPair) => {
 
 const estimateFee = async (connection, fromKeyPair, toPublicKey, token, amount) => {
   let transaction;
-  if (token == SOL_ADDRESS) {
+  if (token === SOL_ADDRESS) {
     transaction = await transactionSol(connection, fromKeyPair, toPublicKey, amount);
   } else {
     transaction = await transactionSpl(connection, fromKeyPair, toPublicKey, token, amount);

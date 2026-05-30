@@ -14,7 +14,7 @@ const getDomainName = async (connection, publicKey) => {
     const result = await performReverseLookup(connection, new PublicKey(publicKey));
     return result;
   } catch (e) {
-    console.debug(e);
+    // reverse lookup failed; domain not found
     return null;
   }
 };
