@@ -106,11 +106,8 @@ const burnNft = async (connection, transaction, signer) => {
     skipPreflight: true,
   });
 
-  console.log(`Send transaction with id ${txid}.`);
-
   const confirmation = await connection.confirmTransaction(txid, 'confirmed');
   if (confirmation?.value?.err) {
-    console.error(confirmation);
     throw new TransactionError(`The transaction with id ${txid} cannot be confirmed.`, txid);
   }
 

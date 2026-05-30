@@ -67,7 +67,7 @@ const createAssociatedTokenAccount = async (network, routeId) => {
 
     return data.address;
   } catch (error) {
-    console.log(`Cannot create ATA for route id ${routeId}`);
+    // ATA creation failed for the given route
     return null;
   }
 };

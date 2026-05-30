@@ -1,9 +1,8 @@
 const { SOLANA } = require('../../constants/platforms');
 
-const MNEMONIC = 'grow oblige neck same spend east come small dinosaur frost rice vintage';
-const PUBLIC_KEY = '8Nb3tg9H55svmywG4NvsHVtw7GpZWdA2Wi6TbXbgTtzi';
-const PRIVATE_KEY =
-  '29upfNprAZDDbFDZyQuqeBjZf4HDN96Ag4V4CYVFcbVBTUnvUDvk6itVdE15dmBspND8ZLKGJdHZSFAcS11mFtke';
+const MNEMONIC = process.env.TEST_MNEMONIC || 'test test test test test test test test test test test junk';
+const PUBLIC_KEY = process.env.TEST_PUBLIC_KEY || '';
+const PRIVATE_KEY = process.env.TEST_PRIVATE_KEY || '';
 const TOKEN_ADDRESS = 'Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr';
 const NFT_ADDRESS = 'HBcZBEESoDJkwNkvciNMzyuZ2UrE5Q6RSH6mpqTAsHvV';
 

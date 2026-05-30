@@ -7,7 +7,7 @@ import { isExtension } from './utils/platform';
 
 const App = () => {
   if (!isExtension()) {
-    ReactGA.initialize('G-HE1ZJJBN0V');
+    ReactGA.initialize(process.env.REACT_APP_GA_TRACKING_ID || '');
   }
   // Disallow rendering inside an iframe to prevent clickjacking.
   if (window.self !== window.top) {

@@ -39,7 +39,7 @@ const getPrices = async () => {
   try {
     return await getPricesByPlatform(SOLANA);
   } catch (e) {
-    console.log('Could not get prices', e.message);
+    // price fetch failed; continue without prices
     return null;
   }
 };
